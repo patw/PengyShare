@@ -491,6 +491,8 @@ def create_app(config: dict | None = None):
             base_url=base_url,
             error="File not found.",
             has_api=bool(api_key),
+            can_delete=_ip_allowed(_client_ip()),
+            format_size=_format_size,
         ), 404
 
     return app
